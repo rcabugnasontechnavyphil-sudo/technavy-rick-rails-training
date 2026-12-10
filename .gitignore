@@ -1,0 +1,21 @@
+# Ruby / Rails ignores
+*.gem
+*.rbc
+/.config
+/coverage/
+/InstalledFiles
+/pkg/
+/spec/reports/
+/spec/examples.txt
+/test/tmp/
+/test/version_tmp/
+/tmp/
+
+# Environment & secrets
+.env
+.env.*
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db

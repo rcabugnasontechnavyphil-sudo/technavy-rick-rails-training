@@ -6,10 +6,14 @@ My exercises and deliverables for the 10-day Ruby on Rails training plan.
 
 - `day1/hello.rb`: Initial Ruby script and environment setup check
 - `day2/task_tracker.rb`: Simple CLI task tracker using Ruby basics (input, output, loops, arrays, hashes, and methods)
+- `day3/expense_report.rb`: Expense filter and summary script using Ruby enumerables (`select`, `map`, `reduce`, `any?`, `all?`)
+- `day4/main.rb`: Object-oriented Tic Tac Toe game with `Board`, `Player`, `HumanPlayer`, `ComputerPlayer`, and `Game` classes
 
 ## How to run
 
 ```bash
 ruby day1/hello.rb
 ruby day2/task_tracker.rb
+ruby day3/expense_report.rb
+ruby day4/main.rb
 ```

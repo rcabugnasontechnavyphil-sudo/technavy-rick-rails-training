@@ -25,7 +25,7 @@ def add_task(tasks)
     return
   end
 
-  priority = read_input("Priority (low/medium/high, default medium): ")
+  priority = read_input("Priority (low, medium, or high; default medium): ")
   priority = "medium" if priority.nil? || priority.empty?
   priority = priority.downcase
 

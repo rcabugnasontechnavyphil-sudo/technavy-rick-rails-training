@@ -19,3 +19,12 @@
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Rails secrets and runtime files
+**/config/master.key
+**/config/credentials/*.key
+**/log/*.log
+**/tmp/*
+!**/tmp/.keep
+**/storage/*
+!**/storage/.keep

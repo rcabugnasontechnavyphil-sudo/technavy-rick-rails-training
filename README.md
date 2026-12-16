@@ -9,6 +9,7 @@ My exercises and deliverables for the 10-day Ruby on Rails training plan.
 - `day3/expense_report.rb`: Expense filter and summary script using Ruby enumerables (`select`, `map`, `reduce`, `any?`, `all?`)
 - `day4/main.rb`: Object-oriented Tic Tac Toe game with `Board`, `Player`, `HumanPlayer`, `ComputerPlayer`, and `Game` classes
 - `day5/advanced_ruby.rb`: Blocks, pattern matching, and recursion practice with RSpec tests in `day5/spec`
+- `day6/task_manager`: Rails task manager app using PostgreSQL with `Task` CRUD scaffold and validations
 
 ## How to run
 
@@ -18,4 +19,9 @@ ruby day2/task_tracker.rb
 ruby day3/expense_report.rb
 ruby day4/main.rb
 rspec day5/spec --format documentation
+
+# Day 6 Rails app
+cd day6/task_manager
+bundle exec rails db:prepare
+bundle exec rails server
 ```

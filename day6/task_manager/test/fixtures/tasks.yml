@@ -1,0 +1,11 @@
+one:
+  title: Set up PostgreSQL
+  description: Create development and test databases
+  status: done
+  due_date: 2026-12-14
+
+two:
+  title: Build task scaffold
+  description: Verify basic CRUD actions
+  status: pending
+  due_date: 2026-12-15

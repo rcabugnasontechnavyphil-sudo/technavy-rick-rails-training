@@ -1,0 +1,42 @@
+<% content_for :title, "#{@task.title} | Task Manager" %>
+
+<section class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold <%= status_badge_classes(@task.status) %>">
+      <%= status_label(@task.status) %>
+    </span>
+    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= priority_badge_classes(@task.priority) %>">
+      <%= @task.priority.titleize %> priority
+    </span>
+    <span class="text-xs <%= due_date_classes(@task) %>">
+      Due: <%= formatted_due_date(@task) %>
+    </span>
+  </div>
+
+  <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900"><%= @task.title %></h1>
+
+  <div class="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+    <% if @task.description.present? %>
+      <%= simple_format(@task.description) %>
+    <% else %>
+      <p class="text-slate-400">No description provided.</p>
+    <% end %>
+  </div>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+    <%= link_to "Back to tasks", tasks_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+
+    <div class="flex items-center gap-2">
+      <%= button_to next_status_label(@task),
+        toggle_status_task_path(@task),
+        method: :patch,
+        class: "cursor-pointer rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100" %>
+      <%= link_to "Edit task", edit_task_path(@task), class: "rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+      <%= button_to "Delete",
+        @task,
+        method: :delete,
+        data: { turbo_confirm: "Delete this task?" },
+        class: "cursor-pointer rounded-xl border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50" %>
+    </div>
+  </div>
+</section>

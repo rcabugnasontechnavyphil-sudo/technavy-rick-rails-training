@@ -1,0 +1,13 @@
+one:
+  title: Style homepage with Tailwind
+  description: Build clean card layout and summary counters
+  status: pending
+  priority: high
+  due_date: 2026-12-20
+
+two:
+  title: Customize controller actions
+  description: Add status filtering and toggle action
+  status: in_progress
+  priority: medium
+  due_date: 2026-12-21

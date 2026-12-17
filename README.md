@@ -10,6 +10,7 @@ My exercises and deliverables for the 10-day Ruby on Rails training plan.
 - `day4/main.rb`: Object-oriented Tic Tac Toe game with `Board`, `Player`, `HumanPlayer`, `ComputerPlayer`, and `Game` classes
 - `day5/advanced_ruby.rb`: Blocks, pattern matching, and recursion practice with RSpec tests in `day5/spec`
 - `day6/task_manager`: Rails task manager app using PostgreSQL with `Task` CRUD scaffold and validations
+- `day7/task_manager`: Styled Rails task manager with Tailwind CSS, status filters, quick status toggle, helpers, and view partials
 
 ## How to run
 
@@ -23,5 +24,11 @@ rspec day5/spec --format documentation
 # Day 6 Rails app
 cd day6/task_manager
 bundle exec rails db:prepare
+bundle exec rails server
+
+# Day 7 Rails + Tailwind app
+cd day7/task_manager
+bundle exec rails db:prepare
+bundle exec rails tailwindcss:build
 bundle exec rails server
 ```

@@ -1,0 +1,8 @@
+<div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-2xs">
+  <%= link_to "All (#{total_tasks})", tasks_path, class: filter_tab_classes(selected_status.blank?) %>
+
+  <% Task::STATUSES.each do |status| %>
+    <% count = task_counts.fetch(status, 0) %>
+    <%= link_to "#{status_label(status)} (#{count})", tasks_path(status: status), class: filter_tab_classes(selected_status == status) %>
+  <% end %>
+</div>

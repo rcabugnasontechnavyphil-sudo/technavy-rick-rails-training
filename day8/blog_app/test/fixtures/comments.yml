@@ -1,9 +1,9 @@
 first_comment:
   post: published_post
-  author_name: Marlon Verzosa
-  body: Nice work on keeping the association clean.
+  author_name: Alex
+  body: Nice update, thanks for sharing.
 
 second_comment:
   post: published_post
-  author_name: Odilon Relucio
-  body: Good job adding validations on both models.
+  author_name: Sam
+  body: Looking forward to the next post.

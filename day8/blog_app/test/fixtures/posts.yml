@@ -1,11 +1,11 @@
 published_post:
-  title: Active Record Associations
-  body: Linking Post and Comment models cleanly with foreign keys.
-  author_name: Rick Cabugnason
+  title: First week learning Rails
+  body: Practicing how posts and comments link together in Rails.
+  author_name: Rick
   published: true
 
 draft_post:
-  title: Upcoming Rails Notes
-  body: Draft notes about forms and authentication for Day 9.
-  author_name: Rick Cabugnason
+  title: Notes for next week
+  body: Draft notes for upcoming Rails forms practice.
+  author_name: Rick
   published: false

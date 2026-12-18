@@ -1,31 +1,31 @@
 ActiveRecord::Base.transaction do
-  first_post = Post.find_or_create_by!(title: "Getting Started with Active Record Associations") do |post|
-    post.author_name = "Rick Cabugnason"
-    post.body = "In Rails, has_many and belongs_to let us link tables cleanly with foreign keys and display related records without manual SQL joins."
+  first_post = Post.find_or_create_by!(title: "First week learning Rails") do |post|
+    post.author_name = "Rick"
+    post.body = "Spent the week learning Ruby basics, RSpec, and setting up Rails with PostgreSQL. Still getting used to the folder structure, but things are starting to click."
     post.published = true
   end
 
   if first_post.comments.empty?
     first_post.comments.create!(
-      author_name: "Marlon Verzosa",
-      body: "Good example! Make sure eager loading is used on the index page to avoid N+1 queries."
+      author_name: "Alex",
+      body: "Nice progress! The Rails folder layout gets much easier once you build a couple of pages."
     )
     first_post.comments.create!(
-      author_name: "Odilon Relucio",
-      body: "Clean association setup with dependent destroy."
+      author_name: "Sam",
+      body: "Keep it up!"
     )
   end
 
-  second_post = Post.find_or_create_by!(title: "Why Migrations and schema.rb Must Stay in Sync") do |post|
-    post.author_name = "Rick Cabugnason"
-    post.body = "Always run migrations locally before committing so db/schema.rb reflects the latest table structure and foreign keys."
+  second_post = Post.find_or_create_by!(title: "PostgreSQL setup notes on Windows") do |post|
+    post.author_name = "Rick"
+    post.body = "Finally got PostgreSQL running on port 5432 so migrations and tests run locally without issues."
     post.published = true
   end
 
   if second_post.comments.empty?
     second_post.comments.create!(
-      author_name: "Rick Cabugnason",
-      body: "Added foreign key constraint from comments to posts."
+      author_name: "Jamie",
+      body: "Ran into the same port issue on Windows last week, glad you got it working."
     )
   end
 end

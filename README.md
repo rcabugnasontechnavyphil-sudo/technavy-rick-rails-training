@@ -1,41 +1,34 @@
 # TechNavy Rick Rails Training
 
-My exercises and deliverables for the 10-day Ruby on Rails training plan.
+Exercises and projects for my 10-day Ruby on Rails training.
 
-## Files
+## Folders
 
-- `day1/hello.rb`: Initial Ruby script and environment setup check
-- `day2/task_tracker.rb`: Simple CLI task tracker using Ruby basics (input, output, loops, arrays, hashes, and methods)
-- `day3/expense_report.rb`: Expense filter and summary script using Ruby enumerables (`select`, `map`, `reduce`, `any?`, `all?`)
-- `day4/main.rb`: Object-oriented Tic Tac Toe game with `Board`, `Player`, `HumanPlayer`, `ComputerPlayer`, and `Game` classes
-- `day5/advanced_ruby.rb`: Blocks, pattern matching, and recursion practice with RSpec tests in `day5/spec`
-- `day6/task_manager`: Rails task manager app using PostgreSQL with `Task` CRUD scaffold and validations
-- `day7/task_manager`: Styled Rails task manager with Tailwind CSS, status filters, quick status toggle, helpers, and view partials
-- `day8/blog_app`: Rails blog app with `Post` and `Comment` associations, validations, eager loading, and Tailwind views
+- day1: Ruby setup and hello script
+- day2: Terminal task tracker script
+- day3: Expense report script
+- day4: Tic Tac Toe game
+- day5: Ruby practice and RSpec tests
+- day6: Basic Rails task manager with PostgreSQL
+- day7: Task manager styled with Tailwind CSS
+- day8: Blog app with posts and comments
 
-## How to run
+## Running locally
+
+Days 1 to 5:
 
 ```bash
 ruby day1/hello.rb
 ruby day2/task_tracker.rb
 ruby day3/expense_report.rb
 ruby day4/main.rb
-rspec day5/spec --format documentation
+rspec day5/spec
+```
 
-# Day 6 Rails app
-cd day6/task_manager
-bundle exec rails db:prepare
-bundle exec rails server
+Days 6 to 8 (example for Day 8, same steps for Day 6 and Day 7):
 
-# Day 7 Rails + Tailwind app
-cd day7/task_manager
-bundle exec rails db:prepare
-bundle exec rails tailwindcss:build
-bundle exec rails server
-
-# Day 8 Rails associations app
+```bash
 cd day8/blog_app
 bundle exec rails db:prepare
-bundle exec rails tailwindcss:build
 bundle exec rails server
 ```

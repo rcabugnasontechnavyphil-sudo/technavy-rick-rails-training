@@ -1,0 +1,59 @@
+<% content_for :title, "#{@post.title} | Blog App" %>
+
+<div class="space-y-8">
+  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+    <div class="flex flex-wrap items-center gap-2">
+      <%= post_status_badge(@post) %>
+      <span class="text-xs text-slate-500">
+        By <strong class="font-medium text-slate-700"><%= @post.author_name %></strong>
+      </span>
+      <% if @post.created_at.present? %>
+        <span class="text-xs text-slate-400"><%= formatted_post_date(@post) %></span>
+      <% end %>
+    </div>
+
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900"><%= @post.title %></h1>
+
+    <div class="mt-5 space-y-4 text-base leading-relaxed text-slate-700">
+      <%= simple_format(@post.body) %>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+      <%= link_to "Back to posts", posts_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+
+      <div class="flex items-center gap-2">
+        <%= link_to "Edit post", edit_post_path(@post), class: "rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" %>
+        <%= button_to "Delete post",
+          @post,
+          method: :delete,
+          data: { turbo_confirm: "Delete this post and all of its comments?" },
+          class: "cursor-pointer rounded-xl border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50" %>
+      </div>
+    </div>
+  </article>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
+    <div class="mb-5 flex items-center justify-between">
+      <h2 class="text-xl font-bold text-slate-900">
+        Comments (<%= @comments.size %>)
+      </h2>
+    </div>
+
+    <div id="comments" class="space-y-3">
+      <% if @comments.any? %>
+        <% @comments.each do |comment| %>
+          <%= render "comments/comment", post: @post, comment: comment %>
+        <% end %>
+      <% else %>
+        <p class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+          No comments yet. Be the first to comment below.
+        </p>
+      <% end %>
+    </div>
+
+    <div class="mt-8 border-t border-slate-100 pt-6">
+      <h3 class="mb-4 text-base font-semibold text-slate-900">Leave a comment</h3>
+      <%= render "comments/form", post: @post, comment: @comment %>
+    </div>
+  </section>
+</div>

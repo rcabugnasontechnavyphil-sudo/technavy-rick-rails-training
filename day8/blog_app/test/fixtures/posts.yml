@@ -1,0 +1,11 @@
+published_post:
+  title: Active Record Associations
+  body: Linking Post and Comment models cleanly with foreign keys.
+  author_name: Rick Cabugnason
+  published: true
+
+draft_post:
+  title: Upcoming Rails Notes
+  body: Draft notes about forms and authentication for Day 9.
+  author_name: Rick Cabugnason
+  published: false

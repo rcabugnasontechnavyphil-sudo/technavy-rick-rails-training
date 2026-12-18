@@ -1,0 +1,33 @@
+<%= form_with(model: [post, comment], class: "space-y-4") do |form| %>
+  <% if comment.errors.any? %>
+    <div id="comment_error_explanation" class="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800">
+      <p class="font-semibold">
+        Please fix <%= pluralize(comment.errors.count, "error") %> before posting your comment:
+      </p>
+      <ul class="mt-1.5 list-disc space-y-1 pl-5">
+        <% comment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :author_name, "Your name", class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_field :author_name,
+      placeholder: "e.g. Rick",
+      class: "mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-2xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" %>
+  </div>
+
+  <div>
+    <%= form.label :body, "Comment", class: "block text-sm font-medium text-slate-700" %>
+    <%= form.text_area :body,
+      rows: 3,
+      placeholder: "Share your thoughts on this post...",
+      class: "mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 shadow-2xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none" %>
+  </div>
+
+  <div class="flex justify-end">
+    <%= form.submit "Add comment", class: "cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500" %>
+  </div>
+<% end %>

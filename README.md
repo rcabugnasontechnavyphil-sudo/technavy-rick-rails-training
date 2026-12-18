@@ -11,6 +11,7 @@ My exercises and deliverables for the 10-day Ruby on Rails training plan.
 - `day5/advanced_ruby.rb`: Blocks, pattern matching, and recursion practice with RSpec tests in `day5/spec`
 - `day6/task_manager`: Rails task manager app using PostgreSQL with `Task` CRUD scaffold and validations
 - `day7/task_manager`: Styled Rails task manager with Tailwind CSS, status filters, quick status toggle, helpers, and view partials
+- `day8/blog_app`: Rails blog app with `Post` and `Comment` associations, validations, eager loading, and Tailwind views
 
 ## How to run
 
@@ -28,6 +29,12 @@ bundle exec rails server
 
 # Day 7 Rails + Tailwind app
 cd day7/task_manager
+bundle exec rails db:prepare
+bundle exec rails tailwindcss:build
+bundle exec rails server
+
+# Day 8 Rails associations app
+cd day8/blog_app
 bundle exec rails db:prepare
 bundle exec rails tailwindcss:build
 bundle exec rails server
